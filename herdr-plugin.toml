@@ -1,0 +1,18 @@
+id = "claude-launcher"
+name = "Claude Launcher"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Open a new tab with Claude Code already running"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "new-tab"
+title = "New Claude Code tab"
+contexts = ["workspace"]
+command = ["./launch-claude.sh"]
+
+[[panes]]
+id = "claude"
+title = "Claude Code"
+placement = "tab"
+command = ["/bin/zsh", "-lc", "exec claude"]
