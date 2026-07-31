@@ -1,8 +1,8 @@
 # herdr claude-launcher
 
-A tiny [herdr](https://herdr.dev) plugin that opens a new tab with [Claude Code](https://code.claude.com) already running, like the "New Claude Code terminal" button in the JetBrains IDEs. One keypress, and the tab starts directly in Claude Code: no shell prompt flashing by, no `claude` command being typed on screen.
+A tiny [herdr](https://herdr.dev) plugin that opens a new tab with [Claude Code](https://code.claude.com) already running. Bind it to a key and a fresh Claude Code session is one keypress away.
 
-The new tab opens in the focused workspace and inherits the focused pane's working directory, so Claude Code starts wherever you currently are.
+The new tab opens in the focused workspace and inherits the focused pane's working directory, so Claude Code starts wherever you currently are. The tab runs Claude Code directly rather than typing a command into a shell.
 
 ## Requirements
 
