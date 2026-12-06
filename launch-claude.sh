@@ -15,4 +15,10 @@ set -- plugin pane open --plugin claude-launcher --entrypoint claude --placement
 [ -n "$ws" ] && set -- "$@" --workspace "$ws"
 [ -n "$dir" ] && [ -d "$dir" ] && set -- "$@" --cwd "$dir"
 
-exec "$HERDR" "$@"
+out=$("$HERDR" "$@") || { printf '%s\n' "$out"; exit 1; }
+printf '%s\n' "$out"
+
+# Herdr restores focus to the invoking tab after a keybinding action returns,
+# so re-focus the new tab shortly after.
+tab=$(printf '%s' "$out" | "$JQ" -r '.result.plugin_pane.pane.tab_id // empty')
+[ -n "$tab" ] && { sleep 0.3; "$HERDR" tab focus "$tab" >/dev/null 2>&1; }
